@@ -115,5 +115,23 @@ export const useAuthStore = create((set,get)=>({
             console.log("Socket disconnected successfully.");
         } 
     },
+
+
+    getUserInfo: async (userId) => {
+        try {
+            // Send a request to get the user info by userId
+            const res = await axiosInstance.get(`/users/${userId}`); // Assuming your endpoint is like `/users/{userId}`
+            
+            // Extract fullName and profilePic from the response data
+            const { fullName, profilePic } = res.data;
+    
+            return { fullName, profilePic };
+        } catch (error) {
+            console.error("Error fetching user info:", error);
+            // Handle error and return null values if necessary
+            return { fullName: null, profilePic: null };
+        }
+    }
+    
     
 }))

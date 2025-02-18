@@ -34,10 +34,13 @@ const MessageInput = () => {
       e.preventDefault()
       if(!text.trim() && !imagePreview) return
       try {
-        await sendMessage({
-          text:text.trim(),
-          Image:imagePreview
-        })
+        await sendBlog({
+          title: title.trim(),
+          description: description.trim(),
+          categories: categories, 
+          image: imagePreview, // Assuming it's a base64 string or URL
+        });
+        
 
         setText("")
         setImagePreview(null)
