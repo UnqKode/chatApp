@@ -6,7 +6,15 @@ import { Eye, PenLine, ThumbsUp } from "lucide-react";
 import toast from "react-hot-toast";
 
 const BlogContainer = () => {
-  const { blogs, getBlogs, isBlogLoading, subscribeToBlog, unsubscribeFromBlog, ceateBlog, setceateBlog } = useBlogStore();
+  const {
+    blogs,
+    getBlogs,
+    isBlogLoading,
+    subscribeToBlog,
+    unsubscribeFromBlog,
+    ceateBlog,
+    setceateBlog,
+  } = useBlogStore();
   const [OpenImage, setOpenImage] = useState(null);
   const [showImage, setshowImage] = useState(false);
   const [creaeBlog, setcreateBlog] = useState(true);
@@ -75,11 +83,15 @@ const BlogContainer = () => {
     console.log("createBlog State:", ceateBlog); // Log the state change
   };
 
-  const generateRandomNumber = () => Math.floor(Math.random() * (1000 - 500 + 1)) + 500;
+  const generateRandomNumber = () =>
+    Math.floor(Math.random() * (1000 - 500 + 1)) + 500;
 
   return (
     <div className="flex-1 flex flex-col overflow-auto ">
-      <button className="bg-primary rounded-full absolute z-40 right-5 bottom-5 p-5" onClick={() => createBlog()}>
+      <button
+        className="bg-primary rounded-full absolute z-40 right-5 bottom-5 p-5"
+        onClick={() => createBlog()}
+      >
         <PenLine className="text-primary-content" />
       </button>
 
@@ -102,7 +114,12 @@ const BlogContainer = () => {
                 <h2 className="card-title text-2xl font-bold">{blog.title}</h2>
                 <p>{blog.text}</p>
                 <div className="card-actions justify-start pt-5">
-                  <button className="badge badge-outline hover:bg-primary hover:text-primary-content p-4 flex justify-center items-center gap-2" onClick={() => {toast.success("Liked!")}}>
+                  <button
+                    className="badge badge-outline hover:bg-primary hover:text-primary-content p-4 flex justify-center items-center gap-2"
+                    onClick={() => {
+                      toast.success("Liked!");
+                    }}
+                  >
                     <ThumbsUp size={15} />
                     Like
                   </button>
@@ -115,7 +132,15 @@ const BlogContainer = () => {
           ))}
         </div>
       ) : (
-        <p>No blogs available.</p>
+        <div className="flex items-center justify-center h-full">
+          <div className="flex items-center justify-center flex-col gap-2"> 
+            <span className="loading loading-ring loading-xl bg-primary">
+            </span>
+              <p className="text-2xl text-primary">
+                No Blogs Available
+                </p>
+          </div>
+        </div>
       )}
     </div>
   );
