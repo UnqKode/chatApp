@@ -36,13 +36,7 @@ app.use("/api/blog",blogRoutes)
 //     })
 // }
 
-if (!process.env.VERCEL) {
-    server.listen(port, () => {
-        console.log(`Server is running on port ${port}`)
-        connectDB()
-    })
-} else {
+server.listen(port, () => {
+    console.log(`Server is running on port ${port}`)
     connectDB()
-}
-
-export default app
+})
