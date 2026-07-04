@@ -10,14 +10,17 @@ import path from "path"
 import blogRoutes from './routes/blog.routes.js'
 
 dotenv.config()
-const port = process.env.PORT
+const port = process.env.PORT || 5001
 const __dirname = path.resolve()
+
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",")
+    : ["http://localhost:5173"];
 
 app.use(express.json());//to grab the body
 app.use(cookieParser());//to grab cookies
 app.use(cors({
-    // origin: "https://chat-io-9xh6.onrender.com",
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }));
 
@@ -33,7 +36,13 @@ app.use("/api/blog",blogRoutes)
 //     })
 // }
 
-server.listen(port, () => {
-    console.log(`Server is running on port ${port}`)
+if (!process.env.VERCEL) {
+    server.listen(port, () => {
+        console.log(`Server is running on port ${port}`)
+        connectDB()
+    })
+} else {
     connectDB()
-})
+}
+
+export default app
